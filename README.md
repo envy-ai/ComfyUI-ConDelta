@@ -17,6 +17,12 @@ Here's an example image showing this working in Flux, with a jungle ConDelta fro
 
 See the sample_workflows subdirectory for usage examples.
 
+## Mask ConDelta (experimental)
+
+The `Mask ConDelta` node clamps a conditioning delta with another conditioning (or another ConDelta). Each value of the delta is clipped to the magnitude of the same position in the mask, keeping the delta's own sign — in code, `sign(delta) * min(abs(delta), abs(mask))` (`tensor_mask` in `nodes.py`). If the mask conditioning has fewer tokens than the delta, it is padded with zeros, and the same clamping is also applied to `pooled_output` when the conditioning carries one.
+
+The idea behind it: if the mask conditioning doesn't affect a given aspect of the image, the delta shouldn't either. In practice the author describes this node as an experiment — the results are not predictable, but masking changes your results in interesting ways, so treat it as a tool for exploring rather than a controlled effect. See issue #4 for the discussion.
+
 ## ELI5
 
 1. Create a folder called ConDelta (case sensitive) inside ComfyUI's models folder.
